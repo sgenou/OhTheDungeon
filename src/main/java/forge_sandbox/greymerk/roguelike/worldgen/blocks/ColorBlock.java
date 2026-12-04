@@ -7,6 +7,7 @@ import forge_sandbox.greymerk.roguelike.worldgen.MetaBlock;
 import java.util.logging.Level;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
+import otd.util.BukkitCompat;
 //import net.minecraft.block.Block;
 //import net.minecraft.block.BlockColored;
 //import net.minecraft.init.Blocks;
@@ -40,13 +41,9 @@ public enum ColorBlock {
 	public static MetaBlock get(ColorBlock type, DyeColor color) {
 		String c = DyeColor.get(color);
 		String base = get(type);
-		// TODO
-		Material b;
-		try {
-			b = Material.valueOf(c + "_" + base);
-		} catch (Exception ex) {
-			b = Material.WHITE_WOOL;
-			Bukkit.getLogger().log(Level.SEVERE, ex.toString());
+		Material b = BukkitCompat.parseMaterial(c + "_" + base, Material.WHITE_WOOL, "ColorBlock");
+		if (b == Material.WHITE_WOOL && !"WHITE_WOOL".equals(c + "_" + base)) {
+			Bukkit.getLogger().log(Level.SEVERE, "Invalid colored block: {0}", c + "_" + base);
 		}
 		MetaBlock block = new MetaBlock(b);
 		return block;

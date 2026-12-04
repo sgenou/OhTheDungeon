@@ -51,6 +51,7 @@ import io.papermc.lib.PaperLib;
 import net.md_5.bungee.api.ChatColor;
 import otd.addon.com.ohthedungeon.storydungeon.PerPlayerDungeonInstance;
 import otd.commands.Otd;
+import otd.commands.Otd_AuditRegistry;
 import otd.commands.Otd_Cp;
 import otd.commands.Otd_Debug;
 import otd.commands.Otd_Place;
@@ -111,6 +112,7 @@ import otd.util.Diagnostic;
 import otd.util.ExceptionReporter;
 import otd.util.I18n;
 import otd.util.LanguageUtil;
+import otd.util.RegistryAudit;
 import otd.world.ChunkList;
 import otd.world.DungeonWorld;
 import otd.world.WorldGenOptimization;
@@ -142,7 +144,8 @@ public class Main extends JavaPlugin {
 		mainInstance = this;
 		if (MultiVersion.is121R5()) {
 			version = MultiVersion.Version.V1_21_R5;
-			Bukkit.getLogger().log(Level.INFO, "{0}[Oh The Dungeons You'll Go] MC Version: 1.21.x", ChatColor.GREEN);
+			Bukkit.getLogger().log(Level.INFO, "{0}[Oh The Dungeons You''ll Go] MC Version: {1}",
+					new Object[] { ChatColor.GREEN, Bukkit.getBukkitVersion() });
 
 		} else {
 			Bukkit.getLogger().log(Level.INFO, "{0}[Oh The Dungeons You'll Go] Unsupported Version...", ChatColor.RED);
@@ -329,6 +332,13 @@ public class Main extends JavaPlugin {
 						ChatColor.RED);
 			}
 
+			RegistryAudit.Result result = RegistryAudit.scanForgeSandbox(this);
+			Bukkit.getLogger().log(Level.INFO, "[OTD] Registry audit: {0}", result.summary());
+			if (!result.getUnknownIds().isEmpty()) {
+				Bukkit.getLogger().log(Level.WARNING, "[OTD] Unknown minecraft IDs sample: {0}",
+						String.join(", ", result.unknownSample(20)));
+			}
+
 			JSLoader.init();
 			JSExample.init();
 			getServer().getPluginManager().registerEvents(new DungeonEventListener(), this);
@@ -454,6 +464,18 @@ public class Main extends JavaPlugin {
 		command = this.getCommand("otd_debug");
 		if (command != null) {
 			Otd_Debug d = new Otd_Debug();
+			command.setExecutor(d);
+			command.setTabCompleter(d);
+		}
+		command = this.getCommand("otd_dump_spawner");
+		if (command != null) {
+			Otd_Debug d = new Otd_Debug();
+			command.setExecutor(d);
+			command.setTabCompleter(d);
+		}
+		command = this.getCommand("otd_audit_registry");
+		if (command != null) {
+			Otd_AuditRegistry d = new Otd_AuditRegistry();
 			command.setExecutor(d);
 			command.setTabCompleter(d);
 		}

@@ -16,6 +16,7 @@
  */
 package otd;
 
+import org.bukkit.Bukkit;
 import org.bukkit.World;
 import org.bukkit.block.Biome;
 import otd.nms.CompoundParse;
@@ -44,10 +45,15 @@ public class MultiVersion {
 
 	public static boolean is121R5() {
 		try {
-			Class<?> clazz = Class.forName("org.bukkit.craftbukkit.v1_21_R5.CraftWorld");
+			Class<?> clazz = Class.forName("org.bukkit.craftbukkit.CraftWorld");
 			return clazz != null;
 		} catch (ClassNotFoundException ex) {
-			return false;
+			try {
+				String packageName = Bukkit.getServer().getClass().getPackage().getName();
+				return packageName.startsWith("org.bukkit.craftbukkit");
+			} catch (Exception ignored) {
+				return false;
+			}
 		}
 	}
 

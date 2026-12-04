@@ -60,12 +60,8 @@ public class FormatItem {
 	 * @param displayName String you want to get the format of.
 	 */
 	public FormatItem(String displayName) {
-		try {
-			Material material = Material.valueOf(displayName.toUpperCase().replace(" ", "_"));
-			this.item = new ItemStack(material);
-		} catch (Exception ex) {
-			this.item = new ItemStack(Material.AIR);
-		}
+		Material material = BukkitCompat.parseMaterial(displayName, Material.AIR, "FormatItem");
+		this.item = new ItemStack(material);
 	}
 
 	/**

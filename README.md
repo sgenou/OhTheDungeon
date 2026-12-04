@@ -1,4 +1,24 @@
 ## Oh The Dungeon You'll Go
+
+## GoldWing's fork status (MCDR)
+
+- Target runtime: **Paper 1.21.11 / protocol 26.3**
+- Java: **21**
+- Migration branch: `feat/mc-26.3-compat`
+- Scope of current migration: keep existing behavior, fix startup/version compatibility, and harden material/entity parsing for newer registries.
+- Active maintenance scope: **Roguelike only**. Other generator families are currently out of scope.
+
+## Documentation
+
+- [Documentation index](./docs/README.md)
+- [Paper compatibility notes (1.21.11 / protocol 26.3)](./docs/Paper_26_3_Compatibility.md)
+- [Generator architecture and complexity map](./docs/Generator_Architecture.md)
+- [Structure and loot playbook](./docs/Structure_And_Loot_Playbook.md)
+- [Roguelike room extension guide](./docs/Roguelike_Room_Extension_Guide.md)
+- [Roguelike provenance and history](./docs/Roguelike_Provenance.md)
+- [Roguelike class mapping](./docs/Roguelike_Class_Mapping.md)
+- [Dungeon gallery by type](./dungeons/dungeons.md)
+
 ### What's this plugin?
 
 This plugin will generate a series of extremely epic dungeons.
@@ -19,6 +39,18 @@ This plugin will generate a series of extremely epic dungeons.
 \(3\) type `/otd_place type`, where type can be `battletower`,
 `doomlike`, `roguelike`, `smoofy` or `draylar`.
 <br><br>
+
+### Which dungeon generators are available?
+
+- Commonly used with `/otd_place`: `battletower`, `doomlike`, `roguelike`, `smoofy`, `draylar`.
+- Additional generator families are available in world settings (GUI/config), including
+  `aether`, `antman`, `lich`, and `castle`.
+- For screenshots and visual references, see [dungeons/dungeons.md](./dungeons/dungeons.md).
+- For this fork's ongoing maintenance and feature work, only `roguelike` is actively targeted.
+
+For contributors:
+- The most complex generator pipeline is documented in [Roguelike room extension guide](./docs/Roguelike_Room_Extension_Guide.md).
+- Architecture and code ownership hints are documented in [Generator architecture](./docs/Generator_Architecture.md).
 
 ### How to turn on the \`Natural_Spawn\` of dungeons?
 

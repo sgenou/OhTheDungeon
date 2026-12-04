@@ -33,6 +33,7 @@ import otd.config.WorldConfig.CustomDungeon;
 import otd.lib.async.AsyncWorldEditor;
 import otd.lib.async.later.roguelike.Later;
 import otd.lib.spawner.SpawnerDecryAPI;
+import otd.util.BukkitCompat;
 import otd.world.DungeonType;
 
 /**
@@ -87,12 +88,8 @@ public class Spawner_Later extends Later {
 
 		Set<EntityType> set = new HashSet<>();
 		for (String mob : dungeon.mobs) {
-			try {
-				EntityType type = EntityType.valueOf(mob);
-				set.add(type);
-			} catch (Exception ex) {
-
-			}
+			EntityType type = BukkitCompat.parseEntityType(mob, EntityType.ZOMBIE, "customstruct.Spawner_Later");
+			set.add(type);
 		}
 
 		if (set.isEmpty())

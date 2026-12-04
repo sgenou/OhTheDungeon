@@ -7,6 +7,7 @@ import java.util.Random;
 import org.bukkit.World;
 import org.bukkit.block.Biome;
 import org.bukkit.entity.EntityType;
+import otd.util.BukkitCompat;
 
 /* 
  * Doomlike Dungeons by is licensed the MIT License
@@ -444,11 +445,7 @@ public class Dungeon {
 		for (Spawner spawner : room.spawners) {
 
 			EntityType et;
-			try {
-				et = EntityType.valueOf(spawner.getMob());
-			} catch (IllegalArgumentException ex) {
-				et = EntityType.ZOMBIE;
-			}
+			et = BukkitCompat.parseEntityType(spawner.getMob(), EntityType.ZOMBIE, "Dungeon.addTileEntitesToRoom");
 
 			DBlock.placeSpawner(map.world, shiftX + spawner.getX(), spawner.getY(), shiftZ + spawner.getZ(), et);
 		}

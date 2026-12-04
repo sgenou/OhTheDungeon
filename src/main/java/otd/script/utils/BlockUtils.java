@@ -11,6 +11,7 @@ import org.bukkit.persistence.PersistentDataType;
 
 import otd.Main;
 import otd.lib.spawner.SpawnerDecryAPI;
+import otd.util.BukkitCompat;
 
 public class BlockUtils {
 	public static void placeBlock(Location loc, Material type) {
@@ -23,7 +24,8 @@ public class BlockUtils {
 		block.setType(Material.SPAWNER);
 
 		CreatureSpawner tileentitymobspawner = ((CreatureSpawner) block.getState());
-		tileentitymobspawner.setSpawnedType(EntityType.valueOf(mob.toUpperCase()));
+		EntityType type = BukkitCompat.parseEntityType(mob, EntityType.ZOMBIE, "BlockUtils.placeSpawner");
+		tileentitymobspawner.setSpawnedType(type);
 		tileentitymobspawner.update();
 	}
 

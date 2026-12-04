@@ -20,6 +20,10 @@ import java.util.logging.Level;
 import org.bukkit.Bukkit;
 
 public class Logging {
+	public static void log(Level level, String str) {
+		Bukkit.getLogger().log(level, str);
+	}
+
 	public static void logInfo(String str) {
 		Bukkit.getLogger().log(Level.INFO, str);
 	}

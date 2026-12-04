@@ -18,6 +18,7 @@ package otd.world;
 
 import org.bukkit.Difficulty;
 import org.bukkit.GameRule;
+import org.bukkit.World;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.world.WorldInitEvent;
@@ -28,10 +29,17 @@ import org.bukkit.event.world.WorldLoadEvent;
  * @author shadow
  */
 public class WorldGenOptimization implements Listener {
+	private void setSpawnChunkRule(World world) {
+		GameRule<Integer> rule = GameRule.getByName("spawnChunkRadius");
+		if (rule != null) {
+			world.setGameRule(rule, 0);
+		}
+	}
+
 	@EventHandler
 	public void onWorldInit(WorldInitEvent e) {
 		if (e.getWorld().getName().equalsIgnoreCase(WorldDefine.WORLD_NAME)) {
-			e.getWorld().setGameRule(GameRule.SPAWN_CHUNK_RADIUS, 0);
+			setSpawnChunkRule(e.getWorld());
 			e.getWorld().setTime(6000);
 			e.getWorld().setGameRule(GameRule.DO_DAYLIGHT_CYCLE, false);
 			e.getWorld().setGameRule(GameRule.DO_WEATHER_CYCLE, false);
@@ -43,7 +51,7 @@ public class WorldGenOptimization implements Listener {
 	@EventHandler
 	public void onWorldLoad(WorldLoadEvent e) {
 		if (e.getWorld().getName().equalsIgnoreCase(WorldDefine.WORLD_NAME)) {
-			e.getWorld().setGameRule(GameRule.SPAWN_CHUNK_RADIUS, 0);
+			setSpawnChunkRule(e.getWorld());
 			e.getWorld().setTime(6000);
 			e.getWorld().setGameRule(GameRule.DO_DAYLIGHT_CYCLE, false);
 			e.getWorld().setGameRule(GameRule.DO_WEATHER_CYCLE, false);

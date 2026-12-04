@@ -30,6 +30,7 @@ import otd.Main;
 import otd.lib.async.AsyncWorldEditor;
 import otd.lib.async.later.roguelike.Later;
 import otd.lib.spawner.SpawnerDecryAPI;
+import otd.util.BukkitCompat;
 import otd.world.DungeonType;
 
 /**
@@ -56,7 +57,8 @@ public class Spawner_Later extends Later {
 		Block block = chunk.getBlock(x, y, z);
 		block.setType(Material.SPAWNER);
 		CreatureSpawner tileentitymobspawner = ((CreatureSpawner) block.getState());
-		tileentitymobspawner.setSpawnedType(EntityType.valueOf(mob.toUpperCase()));
+		EntityType type = BukkitCompat.parseEntityType(mob, EntityType.ZOMBIE, "dungeons2.Spawner_Later");
+		tileentitymobspawner.setSpawnedType(type);
 		tileentitymobspawner.update();
 		SpawnerDecryAPI.setSpawnerDecry(block, Main.instance, DungeonType.AntMan, true);
 

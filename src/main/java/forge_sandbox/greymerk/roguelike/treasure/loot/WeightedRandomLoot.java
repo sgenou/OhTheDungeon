@@ -11,6 +11,7 @@ import com.google.gson.JsonObject;
 
 import forge_sandbox.greymerk.roguelike.util.IWeighted;
 import otd.util.FormatItem;
+import otd.util.BukkitCompat;
 import otd.util.nbt.JsonToNBT;
 
 public class WeightedRandomLoot implements Comparable<WeightedRandomLoot>, IWeighted<ItemStack> {
@@ -59,11 +60,9 @@ public class WeightedRandomLoot implements Comparable<WeightedRandomLoot>, IWeig
 
 		this.name = json.get("name").getAsString();
 		String array[] = name.split(":");
-		Material material;
-		try {
-			material = Material.valueOf(array[1].toUpperCase());
-		} catch (Exception ex) {
-			material = Material.AIR;
+		String materialName = array.length > 1 ? array[1] : array[0];
+		Material material = BukkitCompat.parseMaterial(materialName, Material.AIR, "WeightedRandomLoot");
+		if (material == Material.AIR) {
 			Bukkit.getLogger().log(Level.SEVERE, "Invalid item: {0}", name);
 		}
 		this.item = new ItemStack(material);

@@ -14,6 +14,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Random;
 import otd.util.Logging;
+import otd.util.BukkitCompat;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 
@@ -156,8 +157,8 @@ public class LootItem {
 //		String name  = tokens.nextToken();
 		in = in.toUpperCase();
 		in = in.replace("MINECRAFT:", "");
-		item = Material.valueOf(in);
-		if (item == null) {
+		item = BukkitCompat.parseMaterial(in, Material.AIR, "LootItem.metaParse");
+		if (item == Material.AIR) {
 			Logging.logError(
 					"[DLDUNGEONS] ERROR! Item read as \"" + in + "\" was was not in registry (returned null).");
 		}
@@ -167,11 +168,7 @@ public class LootItem {
 	}
 
 	private static Material getItem(String in) {
-		try {
-			return Material.valueOf("minecraft:" + in);
-		} catch (Exception ex) {
-			return Material.AIR;
-		}
+		return BukkitCompat.parseMaterial("minecraft:" + in, Material.AIR, "LootItem.getItem");
 	}
 
 	/**
